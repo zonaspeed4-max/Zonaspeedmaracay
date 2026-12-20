@@ -236,19 +236,11 @@
                 <!-- Items del carrito generados por JS -->
             </div>
 
-            <!-- Resumen de pago -->
+            <!-- Resumen del pedido (sin precios) -->
             <div id="cart-summary" class="mt-4 p-4 rounded-2xl bg-zs-card border border-zs-border space-y-3 hidden">
-                <div class="flex justify-between text-sm text-gray-300">
-                    <span>Subtotal</span>
-                    <span id="cart-subtotal">$0.00 USD</span>
-                </div>
                 <div class="flex justify-between text-sm text-gray-300">
                     <span>Envío Club ZS</span>
                     <span class="text-green-400 font-semibold">Gratis</span>
-                </div>
-                <div class="border-t border-zs-border pt-2.5 flex justify-between text-base font-extrabold">
-                    <span>Total</span>
-                    <span id="cart-total" class="text-white">$0.00 USD</span>
                 </div>
                 <button onclick="checkout()" class="w-full py-3.5 rounded-xl bg-zs-blue hover:bg-blue-600 text-white font-bold text-sm shadow-lg shadow-zs-blue/30 active:scale-[0.98] transition">
                     Finalizar Compra
@@ -378,14 +370,13 @@
 
     <!-- Lógica de la Aplicación -->
     <script>
-        // Catálogo de Spikes de Atletismo
+        // Catálogo de Spikes de Atletismo (sin precios)
         const products = [
             {
                 id: 1,
                 name: 'ZS Track Pro Blue / Red',
                 category: 'Velocidad',
                 subtitle: 'Track Spikes',
-                price: 149.99,
                 rating: 4.9,
                 colorA: '#1e50ff',
                 colorB: '#e62020'
@@ -395,7 +386,6 @@
                 name: 'Speed Racer Elite',
                 category: 'Velocidad',
                 subtitle: 'Track Spikes',
-                price: 165.00,
                 rating: 4.8,
                 colorA: '#e5e7eb',
                 colorB: '#e62020'
@@ -405,7 +395,6 @@
                 name: 'ZS Aero Distance',
                 category: 'Fondo',
                 subtitle: 'Fondo & Medio Fondo',
-                price: 139.99,
                 rating: 4.7,
                 colorA: '#0ea5e9',
                 colorB: '#1e50ff'
@@ -415,7 +404,6 @@
                 name: 'SkyJump Carbon X',
                 category: 'Saltos',
                 subtitle: 'Salto Largo & Triple',
-                price: 158.00,
                 rating: 4.9,
                 colorA: '#e62020',
                 colorB: '#111827'
@@ -425,7 +413,6 @@
                 name: 'PowerThrow Titan',
                 category: 'Lanzamiento',
                 subtitle: 'Impulso de Bala / Disco',
-                price: 144.50,
                 rating: 4.6,
                 colorA: '#374151',
                 colorB: '#1e50ff'
@@ -435,7 +422,6 @@
                 name: 'ZS Nitro Sprint 26',
                 category: 'Velocidad',
                 subtitle: '100m - 400m',
-                price: 179.99,
                 rating: 5.0,
                 colorA: '#1e50ff',
                 colorB: '#111827'
@@ -454,7 +440,7 @@
             ordersCount: 4,
             points: 350,
             history: [
-                { name: 'Spikes ZS Pro Sprint', status: 'Entregado', price: 149.99, date: '10 Dic 2026' }
+                { name: 'Spikes ZS Pro Sprint', status: 'Entregado', date: '10 Dic 2026' }
             ]
         };
 
@@ -491,7 +477,7 @@
             }).join('');
         }
 
-        // Crea el HTML de una tarjeta de producto
+        // Crea el HTML de una tarjeta de producto (sin precio)
         function buildProductCard(product) {
             const isFav = state.favorites.includes(product.id);
             return `
@@ -512,7 +498,7 @@
                         <p class="text-[11px] text-gray-400 mt-0.5">${product.subtitle}</p>
                     </div>
                     <div class="flex items-center justify-between mt-3 pt-2 border-t border-zs-border/60">
-                        <span class="text-xs font-extrabold text-white">$${product.price.toFixed(2)} <span class="text-[9px] font-normal text-gray-400">USD</span></span>
+                        <span class="text-[11px] font-medium text-gray-400">Disponible</span>
                         <button onclick="addToCart(${product.id})" class="text-[11px] font-bold text-zs-blue hover:text-blue-400 active:scale-95 transition">
                             Comprar
                         </button>
@@ -557,7 +543,7 @@
                 : `<div class="col-span-2 text-center py-10 text-xs text-gray-400">Sin coincidencias. Intenta con "Velocidad" o "ZS".</div>`;
         }
 
-        // Renderiza el carrito en la pestaña Mis Compras
+        // Renderiza el carrito en la pestaña Mis Compras (sin precios)
         function renderCart() {
             const container = document.getElementById('cart-container');
             const summary = document.getElementById('cart-summary');
@@ -583,10 +569,8 @@
                 return;
             }
 
-            let subtotal = 0;
             container.innerHTML = state.cart.map(item => {
                 const product = products.find(p => p.id === item.productId);
-                subtotal += product.price * item.qty;
                 return `
                     <div class="flex items-center gap-3 p-3 rounded-2xl bg-zs-card border border-zs-border">
                         <div class="w-20 h-16 bg-zs-surface rounded-xl flex items-center justify-center p-1 shrink-0">
@@ -595,7 +579,6 @@
                         <div class="flex-1 min-w-0">
                             <h3 class="text-xs font-bold text-white truncate">${product.name}</h3>
                             <p class="text-[11px] text-gray-400">${product.category}</p>
-                            <p class="text-xs font-extrabold text-zs-blue mt-1">$${(product.price * item.qty).toFixed(2)} USD</p>
                         </div>
                         <div class="flex items-center gap-2 bg-zs-surface rounded-xl px-2 py-1 border border-zs-border">
                             <button onclick="updateQty(${product.id}, -1)" class="w-5 h-5 text-sm font-bold text-gray-300 hover:text-white">-</button>
@@ -606,8 +589,6 @@
                 `;
             }).join('');
 
-            document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)} USD`;
-            document.getElementById('cart-total').textContent = `$${subtotal.toFixed(2)} USD`;
             summary.classList.remove('hidden');
         }
 
@@ -696,7 +677,6 @@
                 state.history.unshift({
                     name: `${product.name} (x${item.qty})`,
                     status: 'En preparación',
-                    price: product.price * item.qty,
                     date: 'Hoy'
                 });
             });
@@ -750,7 +730,7 @@
                         <div class="flex items-center justify-between p-3 rounded-xl bg-zs-surface border border-zs-border">
                             <div>
                                 <p class="text-xs font-bold text-white">${p.name}</p>
-                                <p class="text-[11px] text-zs-blue font-semibold">$${p.price.toFixed(2)} USD</p>
+                                <p class="text-[11px] text-gray-400">${p.subtitle}</p>
                             </div>
                             <button onclick="addToCart(${p.id}); closeModal();" class="px-3 py-1.5 rounded-lg bg-zs-blue text-white text-[11px] font-bold">Añadir</button>
                         </div>
@@ -770,7 +750,6 @@
                         <p class="text-xs font-bold text-white">${h.name}</p>
                         <p class="text-[11px] text-gray-400">${h.date} • ${h.status}</p>
                     </div>
-                    <span class="text-xs font-bold text-white">$${h.price.toFixed(2)}</span>
                 </div>
             `).join('');
             modal.classList.remove('hidden');
